@@ -21,7 +21,6 @@ permissions:
 
 env:
   MAIN_PYTHON_VERSION: '3.12'
-  UV_VERSION: '0.13.12'
   DOCUMENTATION_CNAME: 'system.grantami.docs.pyansys.com'
   LIBRARY_NAME: 'ansys-grantami-system'
   LIBRARY_NAMESPACE: 'ansys.grantami.system'
@@ -92,7 +91,6 @@ jobs:
       - name: Install uv defined in pyproject.toml
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
         with:
-          version: ${{ env.UV_VERSION }}
           python-version: ${{ inputs.python-version }}
           activate-environment: true
 
@@ -168,7 +166,6 @@ jobs:
       - name: Install uv defined in pyproject.toml
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
         with:
-          version: ${{ env.UV_VERSION }}
           python-version: ${{ matrix.python-version }}
           activate-environment: true
 
