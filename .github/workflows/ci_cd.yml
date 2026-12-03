@@ -21,7 +21,7 @@ permissions:
 
 env:
   MAIN_PYTHON_VERSION: '3.12'
-  UV_VERSION: '0.7.19'
+  UV_VERSION: '0.13.12'
   DOCUMENTATION_CNAME: 'system.grantami.docs.pyansys.com'
   LIBRARY_NAME: 'ansys-grantami-system'
   LIBRARY_NAMESPACE: 'ansys.grantami.system'
