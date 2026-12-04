@@ -21,7 +21,6 @@ permissions:
 
 env:
   MAIN_PYTHON_VERSION: '3.12'
-  UV_VERSION: '0.7.19'
   DOCUMENTATION_CNAME: 'system.grantami.docs.pyansys.com'
   LIBRARY_NAME: 'ansys-grantami-system'
   LIBRARY_NAMESPACE: 'ansys.grantami.system'
@@ -92,7 +91,6 @@ jobs:
       - name: Install uv defined in pyproject.toml
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
         with:
-          version: ${{ env.UV_VERSION }}
           python-version: ${{ inputs.python-version }}
           activate-environment: true
 
@@ -141,7 +139,7 @@ jobs:
     strategy:
        matrix:
            os: [ubuntu-latest, windows-latest]
-           python-version: ['3.12', '3.13', '3.14']
+           python-version: ['3.12', '3.13', '3.14', '3.15']
     steps:
       - uses: ansys/actions/build-wheelhouse@5a91d7c2c4da2e86f2b3b62ba62daad189a6b77c  # v11.2.0
         with:
@@ -157,7 +155,7 @@ jobs:
     strategy:
       matrix:
        os: [ubuntu-latest, windows-latest]
-       python-version: ['3.12', '3.13', '3.14']
+       python-version: ['3.12', '3.13', '3.14', '3.15']
       fail-fast: false
     steps:
       - name: "Checkout the repository"
@@ -168,7 +166,6 @@ jobs:
       - name: Install uv defined in pyproject.toml
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
         with:
-          version: ${{ env.UV_VERSION }}
           python-version: ${{ matrix.python-version }}
           activate-environment: true
 
